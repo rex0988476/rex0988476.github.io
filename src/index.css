@@ -1629,6 +1629,8 @@ button {
   font-family: var(--round);
   font-size: clamp(24px, 3.4vw, 30px);
   font-weight: 800;
+  /* 收起演唱會時捲回標題，留出上方固定導覽列的位置 */
+  scroll-margin-top: 76px;
 }
 
 .music-section h2 small {
@@ -1676,6 +1678,11 @@ button {
 
 .ticket-list > li {
   position: relative;
+}
+
+/* 對齊票根，不對齊時間軸 */
+.ticket-more {
+  margin: 18px 0 0 30px;
 }
 
 .ticket-list > li::before {
@@ -1848,6 +1855,10 @@ a.ticket-artist {
 
   .ticket-list::before {
     left: 6px;
+  }
+
+  .ticket-more {
+    margin-left: 24px;
   }
 
   .ticket-list > li::before {

@@ -107,6 +107,9 @@ function ConcertTicket({ event, upcoming }: { event: ArtistEvent; upcoming: bool
   )
 }
 
+/** 每個年份先顯示的場數；只多一場時直接全部顯示 */
+const PREVIEW_COUNT = 6
+
 export function MusicPage() {
   const { upcoming, past } = concertTimeline()
   const concerts = [...upcoming, ...past]
@@ -118,7 +121,20 @@ export function MusicPage() {
   const fallbackYear = years.includes(thisYear) ? thisYear : (years[0] ?? 'all')
   const requested = params.get('year')
   const year = requested === 'all' || years.includes(requested ?? '') ? requested! : fallbackYear
-  const shown = year === 'all' ? concerts : concerts.filter((event) => event.date.startsWith(year))
+  const inYear = year === 'all' ? concerts : concerts.filter((event) => event.date.startsWith(year))
+  // 場次多時先顯示最上面幾場，展開狀態也放在網址上；換年份就收起來
+  const showAll = params.get('more') === '1' || inYear.length <= PREVIEW_COUNT + 1
+  const shown = showAll ? inYear : inYear.slice(0, PREVIEW_COUNT)
+  const setShowAll = (value: boolean) =>
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (value) next.set('more', '1')
+        else next.delete('more')
+        return next
+      },
+      { replace: true },
+    )
   const yearOptions = [
     { value: 'all', label: 'All', count: concerts.length },
     ...years.map((value) => ({
@@ -163,6 +179,20 @@ export function MusicPage() {
               <ConcertTicket key={event.id} event={event} upcoming={upcoming.includes(event)} />
             ))}
           </ul>
+          {inYear.length > PREVIEW_COUNT + 1 && (
+            <button
+              type="button"
+              className="chip ticket-more"
+              aria-expanded={showAll}
+              onClick={() => {
+                setShowAll(!showAll)
+                // 收起時清單變短，捲回 Concerts 開頭，不然會停在下面的 Artists
+                if (showAll) document.getElementById('music-concerts')?.scrollIntoView({ block: 'start' })
+              }}
+            >
+              {showAll ? 'Show less' : `Show all ${inYear.length}`}
+            </button>
+          )}
         </section>
       )}
       <section className="music-body music-section" aria-labelledby="music-artists">
