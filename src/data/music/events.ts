@@ -1060,4 +1060,14 @@ export const events: ArtistEvent[] = [
     review: [],
     photos: [],
   },
+  {
+    id: 'yoasobi-super-planet-taipei-2027-01-09',
+    type: 'concert',
+    date: '2027-01-09',
+    title: 'YOASOBI ASIA 10-CITY DOME & STADIUM TOUR 2026-2027 超惑星 "SUPER PLANET" IN TAIPEI',
+    subtitle: '台北大巨蛋 · 台北',
+    performers: ['YOASOBI'],
+    review: [],
+    photos: [],
+  },
 ]
