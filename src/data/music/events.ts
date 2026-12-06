@@ -8,7 +8,12 @@ export const events: ArtistEvent[] = [
     title: 'HOSHIMACHI SUISEI ARENA TOUR 2026 Once Upon a Stellar',
     subtitle: '文心秀泰影城 · 台中',
     performers: ['hoshimachi-suisei'],
-    review: [],
+    review: [
+      '第二次進影院聽星街的演唱會，只能說這次的體驗真的是太誇張了，首先是歌單，這是我聽演唱會到現在看過最神的歌單，我自己挑想聽的歌出來排一排，就是長這樣，裡面我喜歡的有プリマドンナ、Je t\'aime、Damn Good Day、天球、彗星は夜を跨いで(最愛的歌❤️❤️❤️)、もうどうなってもいいや、Caramel Pain、デビュタントボール、ムーンライト、綺麗事、TEMPLATE、灼熱にて純情 (wii-wii-woo)、AWAKE、先駆者、Orbital Period、GHOST、ソワレ、ビビデバ、Stellar Stellar，基本上就是整場了，真的超扯，更別提還有作為從Echoes主流出道 & Stellar Stellar answer的超好聽的新歌だって僕は😭😭😭',
+      '再來是現場氣氛，這是我參加過的影城直播演唱會中最嗨的，幾乎就跟現地的氣氛一樣，大部分人都有手燈，甚至帶兩隻的也不少，第一次在影城打call打到累😂',
+      '然後是最後的重大告知，這也是我有史以來看過最爆炸的重大告知了，不僅超多個，每個都還超重大，有主流出道(Sony旗下的Echoes)、新單曲(だって僕は)、2man live 巡迴(每一場不同舞台不同衣裝甚至不同歌單???)、亞巡😭😭😭、海外粉絲見面會(第一站就是台北🤯🤯🤯，完全勝利✌️)、加入全球頂級的經紀公司WME🛐🛐🛐(感覺在為世巡鋪路🤯?)、新電視節目(地上波，這個聽說超難，超扯🛐🛐🛐)、跟PARCO出新品牌(The Stellar Holiday Co.)，原本在開演前被暴雷亞巡消息(雖然原本預想的重大告知就是亞巡XD)，還以為不會有驚喜感了，沒想到還有其他超多個重大告知，直接被嚇爛😂😂😂',
+      '這次的演唱會真的太棒了，感覺就像在現地一樣，不敢相信直播場可以有這樣的體驗🥹🥹🥹',
+    ],
     photos: [],
   },
   {
